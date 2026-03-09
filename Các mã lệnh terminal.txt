@@ -1,0 +1,2 @@
+tree /F /A > structure.txt
+Để lấy cấu trúc cây thư mục của toàn bộ solution

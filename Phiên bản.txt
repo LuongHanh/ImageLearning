@@ -1,0 +1,6 @@
+1. Cách đưa ra phiên bản (Semantic Versioning - MAJOR.MINOR.PATCH)
+MAJOR (Phiên bản lớn): Tăng khi có các thay đổi phá vỡ tương thích ngược (ví dụ: 1.x.x lên 2.0.0).
+MINOR (Phiên bản nhỏ): Tăng khi thêm tính năng mới nhưng vẫn tương thích ngược (ví dụ: 1.1.x lên 1.2.0).
+PATCH (Bản vá): Tăng khi sửa lỗi (bug fix) mà không thêm tính năng hay phá vỡ tương thích (ví dụ: 1.1.1 lên 1.1.2).
+
+Phiên bản hiện tại debuild lần đầu: 1.0.0

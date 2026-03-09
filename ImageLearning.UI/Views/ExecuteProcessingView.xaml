@@ -1,0 +1,194 @@
+﻿<UserControl x:Class="ImageLearning.UI.Views.ExecuteProcessingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#FFFFFF">
+
+    <UserControl.Resources>
+
+        <!-- STYLE CHUNG -->
+        <Style x:Key="BaseButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#D7263D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="IsEnabled" Value="False"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+
+                <!-- Hover -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B71C2F"/>
+                </Trigger>
+
+                <!-- Disabled -->
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+
+            </Style.Triggers>
+        </Style>
+
+        <!-- Enable khi IsReady -->
+        <Style x:Key="ReadyButtonStyle"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsReady}" Value="True">
+                    <Setter Property="IsEnabled" Value="True"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Enable khi IsProcessing -->
+        <Style x:Key="ProcessingButtonStyle"
+           TargetType="Button"
+           BasedOn="{StaticResource BaseButtonStyle}">
+
+            <Setter Property="Background" Value="#555555"/>
+
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsProcessing}" Value="True">
+                    <Setter Property="IsEnabled" Value="True"/>
+                    <Setter Property="Opacity" Value="1"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+    </UserControl.Resources>
+    <Grid Margin="30">
+        <StackPanel>
+
+            <!-- Tên phép xử lý -->
+            <TextBlock Text="{Binding ProcessingName}"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="#D7263D"
+                       HorizontalAlignment="Center"/>
+
+            <!-- Thông tin tham số -->
+            <TextBlock Text="{Binding ProcessingInfo}"
+                       FontSize="14"
+                       Foreground="#D7263D"
+                       HorizontalAlignment="Center"
+                       Margin="0,5,0,20"/>
+
+            <!-- ================= PROGRESS WITH % ================= -->
+            <Grid Margin="0,0,0,25">
+                <ProgressBar Value="{Binding Progress}"
+                             Maximum="100"
+                             BorderBrush="#3B82F6"
+                             Height="22"/>
+
+                <TextBlock Text="{Binding ProgressText}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="Bold"
+                           Foreground="Black"/>
+            </Grid>
+
+            <!-- ================= 2 IMAGE PANELS ================= -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Ảnh gốc -->
+                <StackPanel>
+                    <TextBlock Text="Ảnh gốc"
+                               FontWeight="Bold"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+
+                    <Border BorderBrush="#3B82F6"
+                            BorderThickness="1"
+                            Height="350"
+                            Margin="10">
+
+                        <Image Source="{Binding OriginalImage}"
+                               Stretch="Uniform"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Ảnh kết quả -->
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Ảnh kết quả"
+                               FontWeight="Bold"
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,10"/>
+
+                    <Border BorderBrush="#3B82F6"
+                            BorderThickness="1"
+                            Height="350"
+                            Margin="10">
+
+                        <Grid>
+
+                            <Image Source="{Binding ResultImage}"
+                                   Stretch="Uniform"/>
+
+                            <TextBlock Text="Đang xử lý..."
+                                       FontSize="16"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center">
+
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsProcessing}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+
+                            </TextBlock>
+
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- ================= BUTTONS ================= -->
+            <StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="0,10,0,0">
+
+                <Button Content="Lưu kết quả"
+            Command="{Binding SaveCommand}"
+            Style="{StaticResource ReadyButtonStyle}" />
+
+                <Button Content="Xem chi tiết"
+            Command="{Binding ViewDetailCommand}"
+            Style="{StaticResource ReadyButtonStyle}" />
+
+                <Button Content="Dừng xử lý"
+            Command="{Binding StopCommand}"
+            Style="{StaticResource ProcessingButtonStyle}" />
+
+            </StackPanel>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

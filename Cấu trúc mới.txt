@@ -1,0 +1,69 @@
+ImageProcessingLearningApp.sln
+│
+├── ImageLearning.UI        (WPF C#)
+├── ImageLearning.Engine    (C++ OpenCV DLL)
+└── resources
+=============================================================
+ImageLearning.Engine (C++ DLL)
+👉 Vai trò: Brain (tất cả thuật toán)
+Chứa:
+
+✔ 10 thuật toán
+✔ BaseAlgorithm
+✔ Step engine
+✔ snapshot
+✔ log
+✔ OpenCV
+✔ xử lý ảnh
+
+Export API:
+CreateAlgorithm()
+StepForward()
+StepBackward()
+Reset()
+GetImage()
+GetLog()
+IsFinished()
+Destroy()
+
+=============================================================
+
+ImageLearning.UI (WPF)
+👉 Vai trò: Everything C#
+Thằng này gom:
+✔ View (XAML)
+Window
+Image control
+Buttons
+Log textbox
+✔ ViewModel
+StepForwardCommand
+RunCommand
+StopCommand
+✔ Service (gộp luôn)
+EngineBridge
+EngineService
+Image loader
+✔ Models / Enums
+AlgorithmType
+StepInfo
+
+Bên trong UI project nên chia folder thế này
+ImageLearning.UI
+│
+├── Views
+│   └── MainWindow.xaml
+│
+├── ViewModels
+│   └── MainViewModel.cs
+│
+├── Services
+│   └── EngineService.cs
+│
+├── Native
+│   └── EngineBridge.cs   (DllImport)
+│
+├── Models
+│   └── AlgorithmType.cs
+│
+└── Utils

@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+Debug/
+Release/
+x64/
+*.ipch
+*.pdb
+*.dll
+*.exe
+*.rar
+*.zip
+packages/
+thirdparty/opencv/build/
